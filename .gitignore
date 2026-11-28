@@ -1,2 +1,11 @@
-.build/
-build/
+# macOS folder metadata, in any folder
+.DS_Store
+
+# Swift Package Manager build output
+/.build/
+
+# Settings Xcode writes when it opens the package
+/.swiftpm/
+
+# The app bundle install.sh assembles
+/build/
