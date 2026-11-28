@@ -17,11 +17,16 @@ if launchctl print "$domain/$label" >/dev/null 2>&1; then
     echo "Stopped SideButtons."
 fi
 
-# Before deleting the app: tccutil looks the bundle ID up through the app and
-# cannot once it is gone.
-if [ -d "$app" ]; then
-    tccutil reset Accessibility "$label" ||
+# Before deleting the app: tccutil looks the bundle ID up through the app.
+# Try even if the app is already gone (it may still be in the Trash), and say
+# so when it cannot.
+if ! tccutil reset Accessibility "$label" 2>/dev/null; then
+    if [ -d "$app" ]; then
         echo "warning: could not reset the permission; remove SideButtons from the Accessibility list by hand."
+    else
+        echo "note: the app was already gone, so the permission could not be reset."
+        echo "      If SideButtons is still in the Accessibility list, remove it by hand."
+    fi
 fi
 
 if [ -f "$agent" ]; then

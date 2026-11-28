@@ -7,7 +7,13 @@ forward. It does nothing else. It has no window, no Dock icon, no menu bar
 icon and no settings.
 
 It acts on mouse buttons 4 and 5, so the side buttons of any other mouse
-behave the same way.
+behave the same way. In apps where Cmd+[ means something else, the button
+does that instead: in VS Code and other code editors it outdents the line.
+
+The shortcut is sent as the keys in the `[` and `]` positions of a US
+keyboard. Input sources that keep those positions for Command shortcuts,
+such as Korean, work. Layouts that put other characters there, such as
+German or French, do not get Cmd+[ and Cmd+].
 
 ## Requirements
 
@@ -38,7 +44,9 @@ certificate.
 ```
 
 This stops the app and removes the login agent, the Accessibility permission
-and the app. This folder is left as it is.
+and the app. This folder is left as it is. If you deleted the app yourself
+first, the permission may not be resettable; the script says so, and you can
+remove SideButtons from the Accessibility list by hand.
 
 ## How it works
 
@@ -57,7 +65,9 @@ which already understands the buttons, from going back twice.
 
 `test.sh` runs `swift test` with the Swift Testing macro plugin loaded
 explicitly, because Swift 6.4's default build system sometimes loses it on an
-unchanged rebuild.
+unchanged rebuild. It then runs `Tests/uninstall-test.sh`, which checks
+`uninstall.sh` in a throwaway home folder with stand-ins for `launchctl`,
+`pgrep` and `tccutil`, so the real install is never touched.
 
 ## Manual check
 
@@ -66,7 +76,7 @@ After installing and allowing the permission:
 - [ ] Finder: back and forward between folders
 - [ ] Safari: back and forward
 - [ ] Chrome: exactly one page per press
-- [ ] With a Korean (or other non-US) input source active, back still works
+- [ ] With the Korean input source active, back still works
 - [ ] Middle click still works (opens a link in a new tab)
 - [ ] `./install.sh` a second time leaves one running copy and asks for nothing
 

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Runs the unit tests.
+# Runs the unit tests, then the uninstall script's test.
 #
 # With Swift 6.4's default build system, a rebuild with no changes sometimes
 # drops the Swift Testing macro plugin and fails with "plugin for module
@@ -9,6 +9,9 @@ cd "$(dirname "$0")"
 
 plugin="$(dirname "$(xcrun -f swift)")/../lib/swift/host/plugins/testing/libTestingMacros.dylib"
 if [ -f "$plugin" ]; then
-    exec swift test -Xswiftc -load-plugin-library -Xswiftc "$plugin" "$@"
+    swift test -Xswiftc -load-plugin-library -Xswiftc "$plugin" "$@"
+else
+    swift test "$@"
 fi
-exec swift test "$@"
+
+Tests/uninstall-test.sh
